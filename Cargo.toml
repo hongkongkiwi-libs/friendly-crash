@@ -1,0 +1,22 @@
+[package]
+name = "friendly-crash"
+version = "0.1.0"
+edition = "2024"
+description = "Offer a privacy-conscious GitHub issue draft after an uncaught Rust panic"
+repository = "https://github.com/hongkongkiwi-libs/friendly-crash"
+license = "MIT"
+
+[features]
+desktop = ["dep:rfd"]
+clipboard = ["dep:arboard"]
+
+[dependencies]
+open = "5"
+urlencoding = "2"
+tempfile = "3"
+rfd = { version = "0.16", optional = true }
+arboard = { version = "3", optional = true, default-features = false }
+
+[[example]]
+name = "desktop"
+required-features = ["desktop"]
