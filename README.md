@@ -4,11 +4,11 @@ Offer a prefilled GitHub issue after a Rust panic. Users see the details first, 
 
 ## Add to a binary
 
-Set the binary package's `repository` to its own HTTPS GitHub URL in Cargo.toml. Users need permission to file issues there. While this repository is private, builds require GitHub access.
+Set the binary package's `repository` to its own HTTPS GitHub URL in Cargo.toml. Users need permission to file issues there.
 
 ```toml
 [dependencies]
-friendly-crash = { git = "https://github.com/hongkongkiwi-libs/friendly-crash" }
+friendly-crash = "0.1"
 ```
 
 Wrap the entry point once. The macro reads the calling package's name, version and repository. For an async application, wrap the synchronous call that runs the runtime.
