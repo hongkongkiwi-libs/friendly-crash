@@ -16,6 +16,8 @@ jobs:
           git clone --no-checkout "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" .
           git fetch origin "$GITHUB_REF"
           git checkout --detach "$GITHUB_SHA"
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update -qq && sudo apt-get install -y libwayland-dev libxkbcommon-dev
       - run: cargo fmt --check
       - run: cargo clippy --locked --all-targets --all-features -- -D warnings
       - run: cargo test --locked --all-features

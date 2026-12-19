@@ -28,7 +28,7 @@ For a separate public issue tracker use `friendly_crash::Reporter::new("my-app",
 Run `FRIENDLY_CRASH_DEBUG=1 cargo run --example crash` in a terminal. The example intentionally panics. Press **p** to inspect the URL, **y** to open the draft or Enter to exit. The failure exit status is intentional.
 
 - Enable the `clipboard` feature for **c** to copy the draft body. Paste before exiting on platforms where clipboard ownership ends with the process.
-- Enable the `desktop` feature and call `friendly_crash::builder!().desktop(true).restart(true).run(app)` on the main thread for native dialogs. Restart is optional, drops arguments and is suppressed in the relaunched process. Try `FRIENDLY_CRASH_DEBUG=1 cargo run --features desktop --example desktop`.
+- Enable the `desktop` feature and call `friendly_crash::builder!().desktop(true).restart(true).run(app)` on the main thread for native dialogs. On Debian and Ubuntu install `libwayland-dev` and `libxkbcommon-dev` before building the desktop feature. Restart is optional, drops arguments and is suppressed in the relaunched process. Try `FRIENDLY_CRASH_DEBUG=1 cargo run --features desktop --example desktop`.
 - Use `.interactive(false)` for services. CI environments with the `CI` variable skip prompts. Terminal prompts require both stdin and stderr to be terminals. Restore any TUI raw mode during unwinding.
 - Debug builds bypass reporting unless `FRIENDLY_CRASH_DEBUG=1` is set.
 
